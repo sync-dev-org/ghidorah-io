@@ -10,6 +10,13 @@ device lists, audio callbacks, device failures, and recovery without opening an
 audio device. Support for other operating systems will be defined together with
 their audio backends.
 
+The test backend can hold an endpoint's next open or reopen, wait for the call
+to arrive, and release it while other running devices continue audio callbacks.
+These operations (`hold_open`, `wait_open_held`, `release_open` in C++, or the
+corresponding `ghio_test_backend_*` C functions) require ghidorah-io **0.1.2 or
+later**. They keep ABI version 1. Follow the public header's concurrency rules
+and release/join the held call before destroying devices, contexts or the backend.
+
 Additional backends can be loaded at runtime from shared libraries with
 `ghio_context_load_backend` or `ghio_context_create_with_backend`. A backend
 implements the C function table declared in `ghidorah_io/backend.h`; the SDK
