@@ -2,7 +2,7 @@
 
 ghidorah-io is a library for opening audio devices and transferring playback and
 capture audio through callbacks. It provides a C ABI shared library and a
-header-only C++17 layer over the same operations.
+header-only C++20 layer over the same operations.
 
 ghidorah-io is available for Windows x86_64, where the WASAPI backend supports
 audio devices. Tests can supply the test backend as a C++ object to simulate
@@ -32,7 +32,7 @@ archive contains:
 | Path | Contents |
 | --- | --- |
 | `include/ghidorah_io/ghidorah_io.h` | C API and ABI version |
-| `include/ghidorah_io/ghidorah_io.hpp` | Header-only C++17 layer |
+| `include/ghidorah_io/ghidorah_io.hpp` | Header-only C++20 layer |
 | `include/ghidorah_io/detail/` | Headers used by the C++ layer |
 | `include/ghidorah_io/backend.h` | C function table for backends loaded at runtime |
 | `share/doc/ghidorah-io/backend.md` | Backend function table specification |
@@ -61,7 +61,7 @@ Use the package `ghidorah-io` and the target `ghidorah::io` in your application'
 find_package(ghidorah-io CONFIG REQUIRED)
 
 add_executable(audio_client main.cpp)
-target_compile_features(audio_client PRIVATE cxx_std_17)
+target_compile_features(audio_client PRIVATE cxx_std_20)
 target_link_libraries(audio_client PRIVATE ghidorah::io)
 ```
 
